@@ -103,7 +103,7 @@ def colour_bar(height: int, vmin: float, vmax: float) -> np.ndarray:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="DA3 vs RealSense depth disparity video.")
-    ap.add_argument("--scan", default="/home/csrobot/MOAD_DATA/ex2_006/pose-b")
+    ap.add_argument("--scan", default="/home/csrobot/MOAD_DATA/ex2_026/pose-b")
     ap.add_argument("--da3", default="DSLR_depth", help="DA3 depth folder (relative to scan)")
     ap.add_argument("--rs", default="DSLR_depth_rs", help="RealSense depth folder (relative to scan)")
     ap.add_argument("--vmin", type=float, default=-50.0, help="colour scale min, mm (blue)")

@@ -223,11 +223,13 @@ bool replica_generate_annotations() {
         // << "--fallback-images-dir " << moad_dir << "/scene_replica_moad/assets/fallback_images/" << calibration << " "
         // << "--scene-file " << scene_path;
 
+    // Bounding boxes are always written with the pose annotations, so there is
+    // no separate flag for them. Masks need config/object_ids.json (see the
+    // script's OBJECT REGISTRY notes).
     if (config.getValue<bool>("scene_replica.annotations.pose")){
         cmd << "--generate-poses ";
-    }
-    if (config.getValue<bool>("scene_replica.annotations.bounding_boxes")){
-        cmd << "--generate-bbs ";
+    } else {
+        cmd << "--no-generate-poses ";
     }
     if (config.getValue<bool>("scene_replica.annotations.masks")){
         cmd << "--generate-masks ";

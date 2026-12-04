@@ -45,8 +45,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-DEFAULT_SCAN  = "/home/csrobot/MOAD_DATA/ex2_006/pose-b"
-DEFAULT_CALIB = "/home/csrobot/moad_control/moad_cui/calibration/55mm_joint"
+
 
 
 # ---------------------------------------------------------------------------
@@ -193,6 +192,9 @@ def make_overlay(rgb, depth_m, label, lo, hi):
 # ---------------------------------------------------------------------------
 
 def main() -> None:
+    DEFAULT_SCAN  = "/home/csrobot/MOAD_DATA/ex2_026/pose-b"
+    DEFAULT_CALIB = "/home/csrobot/moad_control/moad_cui/calibration/55mm_joint"
+
     ap = argparse.ArgumentParser(description="RealSense -> DSLR depth for a full scan.")
     ap.add_argument("--scan-dir", default=DEFAULT_SCAN)
     ap.add_argument("--calib-dir", default=DEFAULT_CALIB)
@@ -204,7 +206,7 @@ def main() -> None:
                     help="only these turntable positions (deg); default all")
     ap.add_argument("--splat-radius", type=int, default=None,
                     help="default: ~half the RS pixel footprint at output res")
-    ap.add_argument("--merge-tol", type=float, default=0.01,
+    ap.add_argument("--merge-tol", type=float, default=0.005,
                     help="median-merge window above nearest sample, m (default 0.01)")
     ap.add_argument("--depth-unit", type=float, default=0.001,
                     help="meters per RS depth count (default 0.001 = mm)")
@@ -212,7 +214,7 @@ def main() -> None:
                     help="relative 3x3 depth range for flying-pixel rejection (0=off)")
     ap.add_argument("--zmin", type=float, default=0.15, help="RS min depth, m")
     ap.add_argument("--zmax", type=float, default=2.0, help="RS max depth, m")
-    ap.add_argument("--out-dir", default=None, help="default: <scan>/DSLR_depth")
+    ap.add_argument("--out-dir", default=None, help="default: <scan>/DSLR_depth_rs")
     ap.add_argument("--overlay-every", type=int, default=45,
                     help="write a debug overlay every N frames (0 = none)")
     args = ap.parse_args()
